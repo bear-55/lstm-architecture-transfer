@@ -20,7 +20,7 @@ python reproduce.py results
 python reproduce.py figures
 ```
 
-`verify` checks file hashes, the frozen training implementation, catchment membership, ten-seed identities, figure inputs and independently enumerated main point estimates. `results` recomputes the main intervals, multi-metric results, sensitivity and matching results, the source-budget curves and Table S3, comparing them with the archived reference tables. `figures` draws the nine main figures and four supplementary figures from the included figure data. These three commands use the included score tables and run on CPU.
+`verify` checks file hashes, the frozen training implementation, catchment membership, ten-seed identities, figure inputs and independently enumerated main point estimates. `results` recomputes the main intervals, multi-metric results, sensitivity and matching results, the source-budget curves and Tables S3 and S13, comparing them with the archived reference tables. `figures` draws the nine main figures and four supplementary figures from the included figure data. These three commands use the included score tables and run on CPU.
 
 Recomputed results are written to `work/analysis/`; figures under `work/figures/figures/` with the same main and supplementary IDs as the paper. Each figure is exported as **600-dpi PNG and TIFF**, plus **vector SVG and PDF**. Times New Roman is used when installed, with open-font fallbacks. To redraw Figure 7 and Supplementary Figure S1:
 
@@ -41,6 +41,8 @@ python reproduce.py figures --figures 7 S1
 | Prespecified selection analysis | WY1990–1999, retained separately in the archive |
 | Multi-instance selection | One to five source instances; five disjoint evaluation instances |
 
+In the primary analysis, the 107 held-out catchments provide no observations for regional fitting or checkpoint selection. At each gauge we use observed streamflow in WY2000–2003 to choose between B0 and each candidate, then evaluate the choice in WY2004–2008 using retained weights and independently trained instances. The 370 training catchments use the same two windows after their fitting period. In the external archive, all 531 catchments contributed to fitting in WY2000–2008. Our retrospective comparison uses WY1990–1994 for selection and WY1995–1999 for evaluation. See [Table 1](tables/Table_1.csv) for the protocols and [Table S9a](tables/Table_S9a.csv) and [Table S9b](tables/Table_S9b.csv) for the results at training catchments.
+
 The retained-weight gain is `G_same`; the gain transferred to a different instance is `G_new`. Their difference is `D = G_same − G_new`. The local increment is `G_new − G_global,new`, where the global architecture is selected using the same historical information. At a source budget of five, all **252 directed allocations** are included. Evaluation averages the five individual scores.
 
 The dated analysis records distinguish the original selection analysis from the exploratory extensions. Ordinary main intervals resample seeds and HUC2 regions. Source-budget intervals resample HUC2 regions conditional on the ten-instance library; source subsets remain together, and the global rule is reselected within each resample. Details and command mapping are in [REPRODUCING.md](REPRODUCING.md).
@@ -56,7 +58,7 @@ Figure 9 compares observed and estimated retraining losses under Eq. (7) for the
 | `splits/`, `data_contract/` | Frozen catchment assignments and feature definitions |
 | `deliverables/data_request_20261103/` | Seed-specific score tables, metadata and run summaries |
 | `outputs/` | Numerical reference results and bootstrap draws |
-| [tables/](tables/) | Tables 1–4 and all 14 supplementary tables, with their source data |
+| [tables/](tables/) | Tables 1–4 and all 15 supplementary tables, with their source data |
 | `figures/Fig01`–`Fig09` and `figures/FigS1`–`FigS4` | Plotting code, numerical plot inputs and concise English captions |
 | `protocol/`, `provenance/` | Dated analysis records, source hashes and release validation |
 | `release-assets.json` | SHA256 and per-file inventories for the three release attachments |

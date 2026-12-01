@@ -1,31 +1,24 @@
-# Reproducibility materials v1.2.1
+# Reproducibility materials v1.3.0
 
 This release accompanies *Retained-weight evaluation overstates transferable gains from catchment-wise architecture selection in regional LSTM rainfall–runoff models*.
 
-It provides the B0/M1/EA implementations and configurations, ten-seed experiment records, catchment splits, score-level analysis inputs, reference bootstrap outputs, data and plotting code for Figures 1–9 and S1–S4, and CSVs for the four main and fourteen supplementary tables.
-
-Section 4.2 and Figure 9 compare observed retraining losses with Eq. (7) across six settings. The source archive includes the 256-unit external score table, per-catchment calculations and regional summaries for both training objectives.
-
-Figure 2 now shows the climate strata and early baseline skill distributions for all three catchment groups. The hydrographs, robustness checks and Eq. (7) analysis are Figures 7, 8 and 9. Fixed-library deployment is Figure S4 and Table S12. Captions follow the submission manuscript and supplement.
-
-This patch updates Figure 2 layout: the panel (a) legend uses a smaller font and sits inside the plot frame; panel (c) retains its original annotation boxes. The figure data and all numerical results are unchanged.
+- [Supplementary Table S13](https://github.com/bear-55/lstm-architecture-transfer/blob/v1.3.0/tables/Table_S13.csv) reports the score-injection positive control for catchment-wise architecture selection. The [reproduction script](https://github.com/bear-55/lstm-architecture-transfer/blob/v1.3.0/scripts/reproduce_table_s13.py) reconstructs the table from the archived scores and catchment attributes. Running `python reproduce.py results` also compares the reconstructed table with the published values.
+- [Table 1](https://github.com/bear-55/lstm-architecture-transfer/blob/v1.3.0/tables/Table_1.csv) and the [experiment description](https://github.com/bear-55/lstm-architecture-transfer/blob/v1.3.0/README.md#experiment) identify the fitting, selection and evaluation windows for the 107 held-out gauged catchments, the 370 training catchments and the 531 catchments in the external archive.
+- The [reproduction guide](https://github.com/bear-55/lstm-architecture-transfer/blob/v1.3.0/REPRODUCING.md) documents the training-cache rebuild from original CAMELS-US inputs and the bounded-NSE sensitivity checks for Supplementary Table S2b.
 
 ## Downloads
 
-- [model-artifacts-v1.0.0.zip](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.0.0/model-artifacts-v1.0.0.zip) — 30 validation-selected checkpoints, resume checkpoints, training histories, run metadata, validation predictions and 150 period-specific evaluation-prediction files.
-- [training-cache-v1.0.0.zip](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.0.0/training-cache-v1.0.0.zip) — frozen model input cache, training/validation observations, scalers, metadata and held-out observation arrays.
-- [publication-figures-v1.2.1.zip](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.2.1/publication-figures-v1.2.1.zip) — Figures 1–9 and S1–S4 in 600-dpi PNG/TIFF and vector SVG/PDF: 52 files.
-- [SHA256SUMS.txt](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.2.1/SHA256SUMS.txt) — attachment checksums.
+The tagged source includes the code, catchment splits, score-level inputs and reference tables. The following archives supply the model files, processed data and publication figures.
 
-Download the three ZIP files to a sibling `release-assets` directory and run:
+- [Model checkpoints and daily predictions](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.0.0/model-artifacts-v1.0.0.zip)
+- [Processed training cache](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.0.0/training-cache-v1.0.0.zip)
+- [Figures 1–9 and S1–S4](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.2.1/publication-figures-v1.2.1.zip)
+- [SHA256 checksums for the three archives](https://github.com/bear-55/lstm-architecture-transfer/releases/download/v1.3.0/SHA256SUMS.txt)
+
+Place the three ZIP files in a sibling `release-assets` directory to verify both the source files and the archived downloads.
 
 ```bash
 python -m pip install -r requirements.txt
 python reproduce.py verify --assets ../release-assets
 python reproduce.py results
-python reproduce.py figures
 ```
-
-The release checks the statistical analyses, the Table S3 interval calculations and the two figure workflows against the archived results. Figure 8 includes the bootstrap and permutation draws. Figure 7 includes the daily and flow-duration summaries for the nine independent EA instances. Validation details are in `provenance/release-validation.json`.
-
-Code is MIT-licensed. CAMELS-US data and the external EA-LSTM simulations retain their source licences and attribution; see `DATA_SOURCES.md`.

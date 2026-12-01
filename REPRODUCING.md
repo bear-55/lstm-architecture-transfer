@@ -21,7 +21,7 @@ The command copies the required numerical inputs and code into `work/analysis/`,
 3. `scripts/jh_predraft_baseline_audit.py`: main NSE intervals with the global architecture reselected within the bootstrap.
 4. `scripts/multiseed_budget_curve_20261104.py`: all source budgets from one to five, disjoint evaluation pools, 20,000 regional bootstrap draws and paired budget changes.
 
-The command also runs `scripts/selection_sensitivity.py` to reconstruct the seed-only and permutation results and Table S3. The report in `work/analysis/comparison.json` compares the existing tables and the three Eq. (7) outputs with their archived values. Supplying `--assets ../release-assets` also rebuilds the 103-catchment FLV sensitivity results for Table S7 from individual daily predictions. Figure-data preparation also rebuilds variance decompositions, trajectories, robustness matrices, matching summaries, fixed-library comparisons and seed contribution panels.
+The command also runs `scripts/selection_sensitivity.py` to reconstruct the seed-only and permutation results and Table S3. It also reconstructs Table S13 from the archived NSE scores and catchment attributes using `scripts/reproduce_table_s13.py`. The report in `work/analysis/comparison.json` compares the existing tables and the three Eq. (7) outputs with their archived values. Supplying `--assets ../release-assets` also rebuilds the 103-catchment FLV sensitivity results for Table S7 from individual daily predictions. Figure-data preparation also rebuilds variance decompositions, trajectories, robustness matrices, matching summaries, fixed-library comparisons and seed contribution panels.
 
 | Quantity | Reference file |
 |---|---|
@@ -91,6 +91,20 @@ python cloud/run_ea_formal_direct.py run
 ```
 
 The publication preparation reran the CPU analyses and all figure paths. GPU training is represented by the archived implementation, environment and completed 30-run library; no new training was performed during repository assembly.
+
+### Rebuild the training cache from CAMELS-US
+
+Obtain the original Daymet and USGS time-series files from the provider listed in [DATA_SOURCES.md](DATA_SOURCES.md). Arrange the files beneath `camels_data/daymet_forcing/basin_dataset_public_v1p2/`, following the paths in `data/manifests/source_files.csv` after the `data/raw/` prefix. The rebuild uses the repository's frozen catchment attributes and split.
+
+Use Python 3.12 with NumPy 2.3.2, pandas 2.3.1, PyYAML 6.0.2 and a compatible PyTorch installation. The rebuild runs on the CPU.
+
+```bash
+python scripts/rebuild_formal_cache.py --camels-root /path/to/CAMELS-US --out work/raw-cache
+```
+
+The command checks the SHA256 of the original forcings and training/validation discharge, then runs the frozen cache builder and loader in a fresh workspace. The build checks all 21 published split files. The historical split README is an archival description and is excluded from the temporary build manifest. The workspace retains the original split manifest and records the temporary manifest's digest in `raw-cache-build.json`.
+
+The verified cache is written to `work/raw-cache/data/formal/`. Choose a new output directory under `work/` for each rebuild. To use the rebuilt cache for training, copy those cache files into `data/formal/` in a fresh checkout.
 
 ## 5. External source archive
 

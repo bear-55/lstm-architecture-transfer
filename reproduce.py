@@ -110,7 +110,7 @@ def verify(assets=None):
             assert len(values) == row['n'] == expected_count
             limits = [values.min(), values.max()] if key == 'windows' else np.quantile(values, [.025, .975])
             np.testing.assert_allclose(limits, [row['low'], row['high']], atol=1e-12, rtol=0)
-    table_ids = ('1','2','3','4','S12','S2a','S2b','S3','S4a','S4b','S5a','S5b','S6','S7','S8','S9a','S9b','S10')
+    table_ids = ('1','2','3','4','S12','S2a','S2b','S3','S4a','S4b','S5a','S5b','S6','S7','S8','S9a','S9b','S10','S13')
     assert {p.stem for p in (ROOT/'tables').glob('*.csv')} == {'Table_'+s for s in table_ids}
     if assets:
         verify_assets(assets)
@@ -211,7 +211,8 @@ def prediction_names(models, periods):
 def results(assets=None):
     workspace = stage(ROOT / 'work/analysis')
     for script in ['matching_scale_followup.py', 'multimetric_transfer.py',
-                   'jh_predraft_baseline_audit.py', 'multiseed_budget_curve_20261104.py', 'selection_sensitivity.py']:
+                   'jh_predraft_baseline_audit.py', 'multiseed_budget_curve_20261104.py', 'selection_sensitivity.py',
+                   'reproduce_table_s13.py']:
         run_script(workspace, 'scripts/' + script)
     names = [
         'outputs/selection_transfer_P1_20261102/P1_endpoints.csv',
@@ -234,6 +235,7 @@ def results(assets=None):
         'figures/Fig09/data/catchment_components.csv',
     ])
     checks = [compare_table(ROOT/name, workspace/name) for name in names]
+    checks.append(compare_table(ROOT/'tables/Table_S13.csv', workspace/'work/positive_control/Table_S13.csv'))
     import numpy as np
     sensitivity_file = Path('outputs/selection_sensitivity/estimates.json')
     expected = json.loads((ROOT/sensitivity_file).read_text(encoding='utf-8'))
